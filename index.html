@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Saya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #a8c0ff 0%, #c4b5fd 100%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        h1 {
+            color: #4a148c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            color: #6a1b9a;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #b8c6db 0%, #d4bce6 100%);
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav button {
+            background: transparent;
+            border: 2px solid #7e57c2;
+            color: #4a148c;
+            padding: 10px 30px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav button:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        nav button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #4a148c;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #b39ddb;
+            padding-bottom: 10px;
+        }
+
+        .about-content {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #e0c3fc 0%, #c4b5fd 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #a8c0ff 0%, #e0c3fc 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateX(10px);
+        }
+
+        .project-card h3 {
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #4a148c;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #b39ddb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #7e57c2;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            nav button {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-section">
+                <div class="profile-pic-container">
+                    <img id="profileImage" class="profile-pic" src="" alt="Foto Profil" style="display: none;">
+                    <div id="placeholderText" class="profile-pic">Klik + untuk upload foto</div>
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+</button>
+                    <input type="file" id="fileInput" accept="image/*">
+                </div>
+                <h1>Nama Anda</h1>
+                <p class="tagline">Web Developer & Designer</p>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="about">Tentang</button>
+            <button class="nav-btn" data-section="skills">Keahlian</button>
+            <button class="nav-btn" data-section="projects">Proyek</button>
+            <button class="nav-btn" data-section="contact">Kontak</button>
+        </nav>
+
+        <div class="content">
+            <div id="about" class="section active">
+                <h2>Tentang Saya</h2>
+                <div class="about-content">
+                    <p>Halo! Saya adalah seorang web developer yang passionate dengan pengalaman dalam menciptakan website yang menarik dan fungsional. Saya senang belajar teknologi baru dan selalu berusaha untuk meningkatkan kemampuan saya.</p>
+                    <p>Dengan latar belakang dalam desain dan programming, saya mampu membuat solusi web yang tidak hanya cantik secara visual, tetapi juga powerful dalam fungsionalitas.</p>
+                </div>
+            </div>
+
+            <div id="skills" class="section">
+                <h2>Keahlian Saya</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>HTML & CSS</h3>
+                        <p>Membuat layout responsive dan modern</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>JavaScript</h3>
+                        <p>Interaktivitas dan dynamic content</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>UI/UX Design</h3>
+                        <p>Desain user-friendly dan menarik</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Responsive Design</h3>
+                        <p>Website yang optimal di semua device</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="projects" class="section">
+                <h2>Proyek Saya</h2>
+                <div class="project-card">
+                    <h3>Website E-Commerce</h3>
+                    <p>Membangun platform e-commerce dengan sistem pembayaran terintegrasi dan manajemen inventory yang efisien.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Portfolio Kreatif</h3>
+                    <p>Desain portfolio interaktif untuk showcase karya dengan animasi smooth dan user experience yang menarik.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Dashboard Analytics</h3>
+                    <p>Aplikasi dashboard untuk visualisasi data dengan chart interaktif dan real-time updates.</p>
+                </div>
+            </div>
+
+            <div id="contact" class="section">
+                <h2>Hubungi Saya</h2>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nama</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSection = btn.getAttribute('data-section');
+                
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+
+        // Profile Picture Upload
+        const fileInput = document.getElementById('fileInput');
+        const profileImage = document.getElementById('profileImage');
+        const placeholderText = document.getElementById('placeholderText');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    profileImage.src = event.target.result;
+                    profileImage.style.display = 'block';
+                    placeholderText.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Form Submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Format pesan untuk WhatsApp
+            const whatsappMessage = `Halo! Pesan dari Portfolio:\n\nNama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`;
+            const whatsappURL = `https://wa.me/628993653332?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            // Format untuk email
+            const subject = `Pesan dari Portfolio - ${name}`;
+            const body = `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`;
+            const mailtoURL = `mailto:nadineeshahminaa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Tanya user mau kirim lewat mana
+            const choice = confirm('Klik OK untuk kirim via Email\nKlik Cancel untuk kirim via WhatsApp');
+            
+            if (choice) {
+                // Kirim via email
+                window.location.href = mailtoURL;
+            } else {
+                // Kirim via WhatsApp
+                window.open(whatsappURL, '_blank');
+            }
+            
+            // Reset form setelah 1 detik
+            setTimeout(() => {
+                e.target.reset();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

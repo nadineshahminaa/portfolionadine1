@@ -1,0 +1,13 @@
+{
+  "name": "message-forwarder-backend",
+  "version": "1.0.0",
+  "description": "Backend service to forward messages to email",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.4"
+  }
+}
